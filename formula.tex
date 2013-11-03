@@ -12,7 +12,7 @@ Hypothèses : fluide indompressible et stationnaire
 \end{equation}
 
 \begin{equation}
-\rho \vec{g} - \vec{\mathrm{grad}} p + \eta \nabla^2 \vec{v} = \rho \left(\mathrm{J} \vec{v} \ \vec{v} \right)
+\rho \vec{g} - \vec{\mathrm{grad}} p + \eta \nabla^2 \vec{v} = \rho \mathrm{J} \vec{v} \ \vec{v}
 \end{equation}
 
 \begin{equation}
@@ -31,6 +31,14 @@ Hypothèses : fluide indompressible et stationnaire
 
 \begin{equation}
 \mathrm{J} \vec{v} \ \vec{v} = \left[ \begin{array}{lr} \dfrac{u}{x} & \ \dfrac{u}{y} \\ \dfrac{v}{x} & \dfrac{v}{y} \end{array}  \right] \left[ \begin{array}{l} u \\ v \end{array}  \right] 
+\approx \left[ \begin{array}{l} u_{i,j} \frac{u_{i+1,j} - u_{i-1,j}}{2h} + v_{i,j} \frac{u_{i,j+1} - u_{i,j-1}}{2h} \\ 
+						u_{i,j} \frac{v_{i+1,j} - v_{i-1,j}}{2h} + v_{i,j} \frac{v_{i,j+1} - v_{i,j-1}}{2h} \end{array}  \right]
 \end{equation}
+
+
+\begin{equation}
+	2 \rho g_1 h - p_{i+1,j} + p_{i-1,j} + 2 \eta \frac{u_{i+1,j} + u_{i,j+1} - 4 u_{i,j} + u_{i-1,j} + u_{i,j-1}}{h} = \rho (u_{i,j} (u_{i+1,j} - u_{i-1,j}) + v_{i,j} (u_{i,j+1} - u_{i,j-1}))
+\end{equation}
+
 
 \end{document}
