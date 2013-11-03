@@ -10,57 +10,54 @@ une case virtuelle (bord oubien pas)
 struct item
 {
 	double x, y;
+	data d;
 	bool isbox;
 	item()
 	{
 		isbox = false;
 	}
-	virtual data get_data(item* receiver);
+	virtual data* get_data(item* receiver = nullptr);
 };
 
 struct box : item
 {
-	data d;
 	box()
 	{
 		isbox = true;
 	}
 	
-	data get_data(item* receiver)
+	data* get_data(item*)
 	{
-		return d;
+		return &d;
 	}
 };
 
 struct wall : item
 {
-	data get_data(item* receiver)
+	data* get_data(item* receiver)
 	{
-		data d = receiver->get_data(nullptr);
-		d.vx = d.vy = 0.0;
-		return d;
+		d = *receiver->get_data();
+		d.v = d.dvdx = d.dvdy = d.d2vdx2 = d.d2vdy2 = vec2(0.0, 0.0);
+		return &d;
 	}
 };
 
 struct hole : item
 {
 	double pressure;
-	double rho;
-	data get_data(item* receiver)
+	data* get_data(item* receiver)
 	{
-		data d = receiver->get_data(nullptr);
+		d = *receiver->get_data();
 		d.p = pressure;
-		d.r = rho;
-		return d;
+		return &d;
 	}
 };
 
 struct wind : item
 {
-	data d;
-	data get_data(item* receiver)
+	data* get_data(item*)
 	{
-		return d;
+		return &d;
 	}
 };
 

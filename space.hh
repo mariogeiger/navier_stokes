@@ -20,7 +20,11 @@ Exemple:
 
 struct space
 {
-	std::vector<std::vector<item*> > its;
+	std::vector<std::vector<item*>> its;
+	double n1, n2;
+	double C;
+	double h;
+	vec2 g;
 	
 	void step(double dt); // lance un tas de getdata et de compute. puis euler.
 };
