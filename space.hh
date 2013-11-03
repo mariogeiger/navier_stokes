@@ -22,7 +22,7 @@ struct space
 {
 	std::vector<std::vector<item*>> its;
 	double n1, n2;
-	double C;
+	double rho;
 	double h;
 	vec2 g;
 	
